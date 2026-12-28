@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Активності — ТурЛенд</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Головна</a> |
+            <a href="/tours">Активності</a> |
+            <a href="/booking">Бронювання</a> |
+            <a href="/about">Про нас</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Екскурсії та майстер-класи</h1>
+        {% for tour in tours %}
+            <article>
+                <h2>{{ tour.name }}</h2>
+                <p><strong>Місто:</strong> {{ tour.city }}</p>
+                <p>{{ tour.description }}</p>
+                <p><strong>Ціна:</strong> {{ tour.price }}</p>
+                <p><strong>Дата:</strong> {{ tour.date }}</p>
+            </article>
+        {% endfor %}
+        <p><a href="/booking">Залишити заявку на бронювання</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if is_about %}Про нас — ТурЛенд{% else %}ТурЛенд{% endif %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Головна</a> |
+            <a href="/tours">Активності</a> |
+            <a href="/booking">Бронювання</a> |
+            <a href="/about">Про нас</a>
+        </nav>
+    </header>
+    <main>
+        {% if is_about %}
+            <h1>Про ТурЛенд</h1>
+            <p>ТурЛенд допомагає знаходити цікаві екскурсії та майстер-класи в Україні.</p>
+        {% else %}
+            <h1>ТурЛенд</h1>
+            <p>Відкривайте нові місця та пробуйте себе в цікавих майстер-класах.</p>
+            <p><a href="/tours">Переглянути екскурсії та майстер-класи</a></p>
+        {% endif %}
+    </main>
+</body>
+</html>

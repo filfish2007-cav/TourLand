@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронювання — ТурЛенд</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Головна</a> |
+            <a href="/tours">Активності</a> |
+            <a href="/booking">Бронювання</a> |
+            <a href="/about">Про нас</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Заявка на бронювання</h1>
+        {% if application %}
+            <p>Дякуємо, {{ application.name }}! Вашу заявку прийнято.</p>
+            <p>Активність: {{ application.tour }}; кількість людей: {{ application.people }}.</p>
+        {% else %}
+            <form method="post" action="/booking">
+                <p>
+                    <label for="name">Ім’я</label><br>
+                    <input id="name" name="name" type="text" required>
+                </p>
+                <p>
+                    <label for="email">Email</label><br>
+                    <input id="email" name="email" type="email" required>
+                </p>
+                <p>
+                    <label for="tour">Назва туру</label><br>
+                    <select id="tour" name="tour" required>
+                        {% for tour in tours %}
+                            <option value="{{ tour.name }}">{{ tour.name }}</option>
+                        {% endfor %}
+                    </select>
+                </p>
+                <p>
+                    <label for="people">Кількість людей</label><br>
+                    <input id="people" name="people" type="number" min="1" value="1" required>
+                </p>
+                <button type="submit">Надіслати заявку</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>
